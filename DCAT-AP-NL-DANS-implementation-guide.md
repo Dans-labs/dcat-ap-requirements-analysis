@@ -602,10 +602,11 @@ Note:
 
 **Example dcat:Catalog instance for DataverseNL:**
 
+
 ```<https://dataverse.nl/>
         rdf:type           dcat:Catalog;
         dct:creator        <https://ror.org/008pnp284>;
-        dct:description    "TODO: DataverseNL description"@en;
+        dct:description    "DataverseNL is a research data repository co-provided by DANS and participating institutions. DANS manages the technical infrastructure and the institutions using DataverseNL are responsible for granting permissions to user accounts, managing and curating the deposited research data within DataverseNL."@en;
         dct:publisher      <https://ror.org/008pnp284>;
         dct:title          "DataverseNL";
         dcat:contactPoint [
