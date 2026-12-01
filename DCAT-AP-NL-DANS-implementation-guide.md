@@ -269,6 +269,38 @@ For instances in [dataset doi:10.34894/XNVSGK](https://dataverse.nl/dataset.xhtm
 
 ![Extract of the OAI-ORE metadata export](img/DVNL-oai-ore.png)
 
+The `@id` in `schema:isPartOf` is the landing page of the sub-verse and contains the hostname and at the end the 'alias' of the sub-verse. We can use that 'alias', because it is semi-stable to do the mapping to a publisher. 
+We also have the publisher name, but that is mostly an organisation acronym. The ROR is also added to provide a reference to the organisation. 
+The table below shows the mapping at the time of writing, with 23 organisations: 
+
+ alias | name | ror
+ ------|------|------
+ RCE | Cultural Heritage Agency of Netherlands | https://ror.org/01rxwr703
+ maastricht | Maastricht University | https://ror.org/02jz4aj89
+ UU | Utrecht University | https://ror.org/04pp8hn57
+ groningen | University of Groningen | https://ror.org/012p63287
+ tiu | Tilburg University | https://ror.org/04b8v1s79
+ leidenuniversity | Leiden University | https://ror.org/027bh9e22
+ eur | Erasmus University Rotterdam | https://ror.org/057w15z03
+ vuamsterdam | VU University Amsterdam | https://ror.org/008xxew50
+ UMCU | University Medical Center Utrecht | https://ror.org/0575yy874
+ niooknaw | Netherlands Institute of Ecology | https://ror.org/01g25jp36
+ KNAW-HuC | KNAW Humanities Cluster | https://ror.org/03d6d4g93
+ AmsterdamUMC | Amsterdam University Medical Center | https://ror.org/05grdyy37
+ ErasmusMC | Erasmus Medical Center | https://ror.org/018906e22
+ fontys | Fontys University of Applied Sciences | https://ror.org/01jwcme05
+ hanze | Hanze University of Applied Sciences | https://ror.org/00xqtxw43
+ hr | Rotterdam University of Applied Sciences | https://ror.org/0481e1q24
+ HU | University of Applied Sciences Utrecht | https://ror.org/028z9kw20
+ AvansHogeschool | Avans University of Applied Sciences | https://ror.org/015d5s513
+ PThU | Protestant Theological University | https://ror.org/016w23120
+ zuyd | Zuyd University of Applied Sciences | https://ror.org/02m6k0m40
+ dans | Data Archiving and Networked Services | https://ror.org/008pnp284
+ tilburg_nondsa | Tilburg University (non-DSA) | https://ror.org/04b8v1s79
+ odissei | Open Data Infrastructure for Social Science and Economic Innovations | https://ror.org/03m8v6t10
+
+__NOTE__ If we have new organizations with their own top-level subverse and alias, we must add it to this mapping and update the exporter configuration!
+
 </div>
 
 
