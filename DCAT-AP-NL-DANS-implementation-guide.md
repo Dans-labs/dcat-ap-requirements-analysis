@@ -269,6 +269,38 @@ For instances in [dataset doi:10.34894/XNVSGK](https://dataverse.nl/dataset.xhtm
 
 ![Extract of the OAI-ORE metadata export](img/DVNL-oai-ore.png)
 
+The `@id` in `schema:isPartOf` is the landing page of the sub-verse and contains the hostname and at the end the 'alias' of the sub-verse. We can use that 'alias', because it is semi-stable to do the mapping to a publisher. 
+We also have the publisher name, but that is mostly an organisation acronym. The ROR is also added to provide a reference to the organisation. 
+The table below shows the mapping at the time of writing, with 23 organisations: 
+
+ alias | full name (en) | ror
+ ------|----------------|------
+ RCE | Cultural Heritage Agency of Netherlands | https://ror.org/01rxwr703
+ maastricht | Maastricht University | https://ror.org/02jz4aj89
+ UU | Utrecht University | https://ror.org/04pp8hn57
+ groningen | University of Groningen | https://ror.org/012p63287
+ tiu | Tilburg University | https://ror.org/04b8v1s79
+ leidenuniversity | Leiden University | https://ror.org/027bh9e22
+ eur | Erasmus University Rotterdam | https://ror.org/057w15z03
+ vuamsterdam | VU University Amsterdam | https://ror.org/008xxew50
+ UMCU | University Medical Center Utrecht | https://ror.org/0575yy874
+ niooknaw | Netherlands Institute of Ecology | https://ror.org/01g25jp36
+ KNAW-HuC | KNAW Humanities Cluster | https://ror.org/03d6d4g93
+ AmsterdamUMC | Amsterdam University Medical Center | https://ror.org/05grdyy37
+ ErasmusMC | Erasmus Medical Center | https://ror.org/018906e22
+ fontys | Fontys University of Applied Sciences | https://ror.org/01jwcme05
+ hanze | Hanze University of Applied Sciences | https://ror.org/00xqtxw43
+ hr | Rotterdam University of Applied Sciences | https://ror.org/0481e1q24
+ HU | University of Applied Sciences Utrecht | https://ror.org/028z9kw20
+ AvansHogeschool | Avans University of Applied Sciences | https://ror.org/015d5s513
+ PThU | Protestant Theological University | https://ror.org/016w23120
+ zuyd | Zuyd University of Applied Sciences | https://ror.org/02m6k0m40
+ dans | Data Archiving and Networked Services | https://ror.org/008pnp284
+ tilburg_nondsa | Tilburg University (non-DSA) | https://ror.org/04b8v1s79
+ odissei | Open Data Infrastructure for Social Science and Economic Innovations | https://ror.org/03m8v6t10
+
+__NOTE__ If we have new organizations with their own top-level subverse and alias, we must add it to this mapping and update the exporter configuration!
+
 </div>
 
 
@@ -468,7 +500,39 @@ The advised vocabulary to use is the "Data theme" http://publications.europa.eu/
 
 Other possible themes are [ECON](https://op.europa.eu/en/web/eu-vocabularies/concept/-/resource?uri=http://publications.europa.eu/resource/authority/data-theme/ECON) Economy and finance & [EDUC](https://op.europa.eu/web/eu-vocabularies/concept/-/resource?uri=http://publications.europa.eu/resource/authority/data-theme/EDUC) Education, culture and sport, but these seem to be too specific and not matching the SSH DS and ODISSEI Portal domains. https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/data-theme contains more detailed info 
 
+#### Themes using the Dataverse citation subject
 
+Using the subject field from the Dataverse citation block seems to be the most acceptable approach for determining a `dcat:theme`, although the two are not the same thing. The Dataverse subject terms where inspired by the Library of Congress subject classification and indicate the research discipline. Whereas the EU categories are largely aligned with policy domains and areas of government responsibility. 
+
+Because our Data Stations hold research data, the `TECH` theme would be the best default. It stands for "Science and technology," so all the data we hold should be scientific, and this theme is therefore appropriate. We just always add this one and therfore we fullfill that minimal requirment. 
+
+In addition to that theme, some subjects could be used to add extra themes because they have a natural mapping. The following table shows which subjects can be mapped to which EU theme codes.
+
+Given a `CODE`, the URI is `http://publications.europa.eu/resource/authority/data-theme/{CODE}`.
+
+| Dataverse (research) subject | EU theme code | Vocabulary `prefLabel` |
+|---|---|---|
+| Medicine, Health and Life Sciences | HEAL | Health |
+| Agricultural Sciences | AGRI | Agriculture, fisheries, forestry and food |
+| Earth and Environmental Sciences | ENVI | Environment |
+| Social Sciences | SOCI | Population and society |
+| Law | JUST | Justice, legal system and public safety |
+| Business and Management | ECON | Economy and finance |
+
+The other Dataverse subjects are not mapped to this EU vocabulary:
+- Arts and Humanities
+- Astronomy and Astrophysics
+- Chemistry
+- Computer and Information Science
+- Engineering
+- Mathematical Sciences
+- Physics
+- Other
+Note that Engineering might map to `TECH` also, but it is already there. 
+
+We might find official vocabularies to use for these, but this was not pursued.
+
+Note that other SKOS concepts from official vocabularies can also be mapped to `dcat:theme` if they are available in the dataset metadata. For SSH, this is done using values from the AAT and ELSST thesauri in the `dansSocialSciences` metadata block.
 
         **Important:  In the ODISSEI Portal the controlled terms, except "Audience" *are not written* into to the metadata as URI, but simply as its label strings. It is unfortunate this is such, as we can not link to the name-entity behind those labels.** String can be used as `dcat:dataTheme` but it is not ideal. 
         See sections of metadata from [doi:10.60641/TR3E-M937](https://portal.odissei.nl/dataset.xhtml?persistentId=doi:10.60641/TR3E-M937)
