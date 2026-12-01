@@ -273,8 +273,8 @@ The `@id` in `schema:isPartOf` is the landing page of the sub-verse and contains
 We also have the publisher name, but that is mostly an organisation acronym. The ROR is also added to provide a reference to the organisation. 
 The table below shows the mapping at the time of writing, with 23 organisations: 
 
- alias | name | ror
- ------|------|------
+ alias | full name (en) | ror
+ ------|----------------|------
  RCE | Cultural Heritage Agency of Netherlands | https://ror.org/01rxwr703
  maastricht | Maastricht University | https://ror.org/02jz4aj89
  UU | Utrecht University | https://ror.org/04pp8hn57
