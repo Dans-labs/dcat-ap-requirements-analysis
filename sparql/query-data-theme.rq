@@ -1,0 +1,8 @@
+# queries https://publications.europa.eu/resource/authority/data-theme
+# see Makefile target "eu_data_theme_query" for downloading the data-theme file from the EU publications site
+
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT * 
+WHERE {
+    ?subject skos:inScheme <http://publications.europa.eu/resource/authority/data-theme>
+}
