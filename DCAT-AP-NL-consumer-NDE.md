@@ -1,62 +1,101 @@
-# The 'Netwerk Digitaal Erfgoed' (NDE) registry
+# DCAT-AP-NL for registering DANS datasets with the Netwerk Digitaal Erfgoed
 
-The NDE registry will allow the public to find heritage datasets online. 
-Information about the registry: [NDE Dataset Register](https://datasetregister.netwerkdigitaalerfgoed.nl/). 
+The [Netwerk Digitaal Erfgoed (NDE) Dataset Register](https://datasetregister.netwerkdigitaalerfgoed.nl/)
+makes heritage datasets discoverable to the public.
 
-The wish of DANS (via the SSHOC-NL project) is to have the DCAT-AP-NL metadata export of our datasets 'consumed' and made available by the NDE registry. 
-For now the NDE is only interested in the 'Humanities' content of our SSH Datastation. The first of the DANS Datatstation to support the DCAT-AP-NL export is the SSH Datastation, so we will focus on the DCAT-AP exporter configuration of that Datastation. It might be that we want to have other datasets from  Datastations and or DataverseNL to be registered in the NDE in the future.  
+## Goal and scope
 
-While NDE registry supports other types of metadata, we want to use our DCAT-AP-NL exports because it is the most promising RDF based export that we are working on at DANS. The 'Schema.org' export was an alternative, but it is very limited right now and we are not going to put effort in improving it. 
+Through the SSHOC-NL project, DANS aims to make the DCAT-AP-NL metadata exports of
+its datasets available in the NDE Dataset Register.
 
-The DCAT-AP metadata can be consumed by 'clients' like the NDE registry. However, NDE registry does not Harvest out OAI-PMH endpoint, instead we need to register our datasets (export links) and then the NDE registry will retrieve that on a regular basis. This is described in the [NDE registration documentation](https://docs.nde.nl/register/)
+The initial scope is the Humanities content of the SSH Data Station, which is the
+first DANS Data Station to support DCAT-AP-NL export. Datasets from other DANS
+Data Stations or DataverseNL may be added later.
 
-Automating the registration would mean that DANS has to do that harvesting (or aggregating) of the dataset URL's, which can be constructed from the persistent identifiers (PIDs, which are DOIs at DANS). With the 'list' of URL's we can then use the registration API that NDE provides to do that dataset registration. 
-DANS has a Github repository that contains scripts to do that: [oai-to-nde](https://github.com/Dans-labs/oai-to-nde). 
+Although NDE supports multiple metadata formats, DANS will use DCAT-AP-NL because
+it is the most promising RDF-based export currently being developed at DANS.
+Schema.org was considered as an alternative, but its current export is too limited
+and is not planned for further development.
 
+## Registration process
 
-## Fully automated process
+Clients such as the NDE Dataset Register can consume DCAT-AP metadata. However, NDE
+does not harvest DANS's OAI-PMH endpoint directly. Instead, DANS must register the
+metadata export URL of each dataset. NDE then retrieves the registered metadata at
+regular intervals. See the [NDE registration documentation](https://docs.nde.nl/register/)
+for details.
 
-We can keep track of the PIDs, or only the ones we need to register and possibly the failed ones.
-To keep the registry in sync (up-to-date) with the SSH Datastation the OAI-PMH option to retrieve only identifiers for new or mutated datasets can be used.  
-Automation tasks:
-- Additions
-  add new ones, we should therefore keep track of the new ones, otherwise we have to send everything all the time, which is not efficient. Note there is no problem in registering the same thing twice.
-- Mutations of registered datasets are not a problem, because NDR retrieves it automatically, however the changed metadata could make it a validation 'failed' dataset. Failed datasets are removed from the registry and therefore must be re-registered. We need to keep track of the identifiers of those failed datasets in order to be able to do that. 
-- Deletions
-  If the dataset is completely removed, with DOI and all, the registry fails in retrieving and it gets marked removed.
-  If it is deaccessions, we do have a resolving DOI and a dataset landing page; but that export will fail because the metadata request will give a HTTP 400 status (Bad Request) with an error message. This also makes validation fail and the registration of the dataset will be removed. 
-  Note that there is an API endpoint for deleting datasets from the registry, but it is an 'administrative' action that requires some key or token. Since it is rare anyway, if we must we could request for deletions 'manually' by sending an email to the maintainers of the registry. 
+To automate registration, DANS must discover and aggregate the relevant dataset
+URLs. These URLs can be constructed from persistent identifiers (PIDs), which are
+DOIs at DANS. The resulting URL list can then be submitted through NDE's registration
+API.
 
+The [oai-to-nde repository](https://github.com/Dans-labs/oai-to-nde) contains DANS
+scripts for this process.
+
+### Automated synchronization
+
+To keep the register synchronized with the SSH Data Station, automation can use
+OAI-PMH to request identifiers only for new or changed datasets. DANS should track
+the PIDs that need to be registered, as well as registrations that failed, to avoid
+submitting the complete collection repeatedly.
+
+| Change | Required handling |
+| --- | --- |
+| Addition | Register the new dataset URL. Registering the same dataset more than once is allowed, but avoiding duplicate submissions is more efficient. |
+| Modification | NDE retrieves registered metadata automatically. If changed metadata fails validation, NDE removes the dataset from the register and it must be registered again. DANS therefore needs to track failed identifiers. |
+| Deletion | If the dataset and DOI no longer exist, retrieval fails and NDE marks the registration as removed. If a dataset is deaccessioned but its DOI and landing page still resolve, the metadata request returns HTTP 400. Validation then fails and the registration is removed. |
+
+NDE also provides an administrative API endpoint for deleting registrations, but it
+requires a key or token. Since deletions are rare, DANS can request manual deletion
+from the NDE maintainers when necessary.
 
 ## Validation
 
-Before actually registering we need to make sure that the metadata that we expose does validate at the NDE registry, otherwise our datasets do not become available in the registry search site. 
-The NDE registry provides an API fort this, but also a human friendly web-page [](). 
+Before registration, the exposed metadata must pass NDE validation. Otherwise, the
+dataset will not appear in the register's search interface. NDE provides both an API
+and a browser-based validation interface.
 
-### Failures
+### Restricted file failure
 
-When trying to validate a dataset that had a 'restricted' file, the validation failed. The registry tries to retrieve (might be a HEAD request) the file when there is a download URL specified in the metadata. Obviously that URL does not work if you have no permission to download. One could argue that the URL should not be exposed then, but we are trying to have the registry skip those URLs when the file is 'restricted`. When this change is not implemented we could re-configure our export plugin to differentiate the metadata for the files depending on the fact if it is restricted or not. In practice we would have to use two properties files; one for restricted and one for unrestricted, with the only difference that the restricted one lacks that URL. 
+Validation failed for a dataset containing a restricted file. When metadata contains
+a file download URL, NDE attempts to retrieve the file, possibly with a `HEAD`
+request. That request fails when the client does not have download permission.
 
-### Suggestions for improvements
+The preferred solution is for NDE to skip download URLs for restricted files. Until
+that behavior is implemented, DANS can configure the exporter to omit download URLs
+from restricted-file metadata. This would require separate property files for
+restricted and unrestricted files; the restricted variant would omit the download
+URL.
 
-The good thing about having your exported metadata consumed by another organization is that it forces you to (re)consider it's usefulness. With the initial implementation of the exporter we focussed on getting it valid according to DCAT-AP-NL, which means we need to supply the mandatory information. Only added extra information if it was both relatively simple to achieve and of some importance. 
+## Enriching the exported metadata
 
-The registry expose the metadata on its [datasets page](https://datasetregister.netwerkdigitaalerfgoed.nl/datasets), where it offers search and exploration functionality to the public. 
-Searchers will read the metadata displayed there in order to asses it's relevance and getting useful information for further investigation. Because our exported metadata is a bit minimal we are missing important information, needed to answer the ever important what, when and where questions. 
-Information that we can try to also export: 
-- Language (what); of the content not the metadata
-- Temporal coverage (when)
-- Spatial coverage (where)
+Having metadata consumed by another organization is an opportunity to review its
+usefulness. The initial exporter implementation focused on satisfying the mandatory
+DCAT-AP-NL properties. Additional information was included only when it was both
+straightforward to export and sufficiently important.
 
-#### Language
+NDE displays the metadata on its [datasets page](https://datasetregister.netwerkdigitaalerfgoed.nl/datasets),
+where users can search and explore the register. To assess a dataset's relevance,
+users need richer information about its content:
 
-We use the `language` field in the citation metadata block. 
-For mapping we used the three-letter code from the TSV https://github.com/IQSS/dataverse/blob/master/scripts/api/data/metadatablocks/citation.tsv
-These seem to be equal to the three-letter code (capitalized) in [the authority list](http://publications.europa.eu/resource/authority/language). 
+- **Language (`what`)**: the language of the dataset content, not of the metadata.
+- **Temporal coverage (`when`)**: the period represented by the dataset.
+- **Spatial coverage (`where`)**: the location represented by the dataset.
 
-Complete coverage of all almost eight thousand langues in that 'tsv' file seems unfeasible. English and Dutch are by far the most common ones, but we can also add some more, as shown below. 
+### Language
 
-The properties for the datasets that can be used to map to `dct:language` in DCAT-AP. 
+Dataverse stores this value in the `language` field of the 'citation' metadata block.
+The three-letter codes come from the
+[citation metadata block definition](https://github.com/IQSS/dataverse/blob/master/scripts/api/data/metadatablocks/citation.tsv).
+They appear to match the uppercase three-letter codes in the
+[EU language authority list](http://publications.europa.eu/resource/authority/language).
+
+Mapping all of the nearly 8,000 languages in the TSV is not practical. English and
+Dutch are the most common values, with several other common languages included
+below.
+
+The following configuration maps Dataverse language values to `dct:language`:
 
 ```properties
 nodes.lang.kind            = iri
@@ -77,12 +116,15 @@ props.language.as          = node-ref
 props.language.node        = lang
 ```
 
-__NOTE__ mapping "Spanish, Castilian" to SPA is special because we need to escape spaces in that property name
+> [!NOTE]
+> The `Spanish, Castilian` key contains spaces and therefore must be escaped in the
+> property name.
 
-#### Temporal coverage
+### Temporal coverage
 
-We use the `timePeriodCovered` field from the citation metadata block. 
-Because it is structured we need to use a separate properties file for this. 
+For SSH Data Station datasets, temporal coverage comes from the
+`timePeriodCovered` field in the citation metadata block. Because this field is
+structured, it requires a separate properties file.
 
 ```properties
 ### Scope
@@ -113,8 +155,11 @@ props.temporal.node      = temporal
 # Sadly, there is no way to do any conversion if it is not valid
 ```
 
-It might not be used much on SSH Datastation, but possibly much more on the DataverseNL service, where we have the substantial DCCD sub-verse with dendrochronological data on dating of wooden objects. 
-DataverseNL (DCCD) mapping:
+This field may be uncommon in the SSH Data Station but can be more important in
+DataverseNL. The DCCD collection in DataverseNL contains dendrochronological
+dates for wooden objects. It does have temporal coverage information, but in it's own custom 'dccd' metadata block.
+
+DataverseNL DCCD mapping:
 
 ```properties
 ### Scope
@@ -139,10 +184,15 @@ props.temporal.node      = temporal_dccd
 ```
 
 
-#### Spatial coverage
+### Spatial coverage
 
-We can use the geospatial metadata block for that. 
-This `geospatial` block can have multiple `geographicBoundingBox`'s, but we only use the first one for now, otherwise we need to create a separate properties file for that. The properties below are copied (with minor adjustments) from the examples in the DCAT-AP exporter plugin code. 
+Spatial coverage can be derived from the 'geospatial' metadata block. A
+`geographicBoundingBox` value can occur multiple times, but the current
+configuration uses only the first occurrence. Supporting multiple bounding boxes
+would require a separate properties file.
+
+The following configuration is adapted from examples in the DCAT-AP exporter
+plugin:
 
 ```properties
 props.spatial.predicate = dct:spatial
@@ -170,9 +220,13 @@ nodes.loc.props.geometry.node      = geom
 ```
 
 
-Here again SSH might not have much of these but DCCD does have it and more so, we have lots of coordinates in the Archaeology Datastation. Archaeology is using a coordinate system that is not de commonly used WGS84, but instead the Dutch 'Rijksdriehoek' coordinates. For Archaeology we should use `<http://www.opengis.net/def/crs/EPSG/0/28992>`. 
+Spatial data may be uncommon in the SSH Data Station, but it is relevant to DCCD
+and especially the Archaeology Data Station. Archaeology uses the Dutch
+Rijksdriehoek coordinate system rather than the more commonly used WGS84 system.
+For Archaeology datasets, use
+`<http://www.opengis.net/def/crs/EPSG/0/28992>`.
 
-DataverseNL: 
+DataverseNL mapping:
 
 ```properties
 # dccd has only one optional location (0..1). 
