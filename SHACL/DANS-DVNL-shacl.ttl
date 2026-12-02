@@ -89,7 +89,6 @@ exs:dcatDistributionShape a sh:NodeShape ;
 
 exs:vcardKindShape a sh:NodeShape ; # contact point
   sh:targetClass vcard:Kind ;
-  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:datatype xsd:string ;  ] ;
   sh:property [ sh:path vcard:fn ; sh:minCount 1 ; sh:or ( 
     [ sh:datatype xsd:string ]
     [ sh:datatype rdf:langString ])  ] ;
@@ -101,14 +100,12 @@ exs:vcardKindShape a sh:NodeShape ; # contact point
   # sh:property [ sh:path vcard:hasURL ; sh:minCount 1 ; sh:message "vcard:hasURL is recommended" ; sh:severity sh:Warning ] ;
   # sh:property [ sh:path vcard:hasURL ; sh:nodeKind sh:IRI ; sh:message "vcard:hasURL nodeKind must be IRI" ; sh:severity sh:Warning ] .
 
-    
-
-    # sh:nodeKind sh:IRI  ; sh:message "vcard:hasURL is recommended" ; sh:severity sh:Warning ] .
-
-
 exs:foafAgentShape  a sh:NodeShape ;
   sh:targetClass foaf:Agent ;
-  sh:property [ sh:path foaf:name ; sh:minCount 1 ;     sh:or (
+  sh:property [ 
+    sh:path foaf:name ; 
+    sh:minCount 1 ;     
+    sh:or (
       [ sh:datatype xsd:string ]
       [ sh:datatype rdf:langString ]
     ) ] .
