@@ -24,8 +24,9 @@ For DataverseNL
 * [Makefile](Makefile) - includes tests:
   * requirements: Apache Jena command-line utilities (see <https://jena.apache.org/download/>)
   * `make test_ODP_staging_datasets`  (requires: being inside DANS VPN)
-  * `make sparql_summary_ODP_staging_datasets` - displays summary of downloaed dataset
-  * `make test_SSH_test_datasets`
+  * `make sparql_summary_ODP_staging_datasets` - displays summary of downloaded datasets
+  * `make test_SSH_test_datasets` - test [SSH Data Station](https://ssh.datastations.nl/) datasets (production)
+  * `make test_DVNL_datasets` - test [DataverseNL](https://dataverse.nl/) datasets (test)
 
 ### Jupyter Notebooks
 
