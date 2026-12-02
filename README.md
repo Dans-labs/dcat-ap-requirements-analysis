@@ -17,6 +17,11 @@ For DataverseNL
 
 * **[DCAT-AP-NL-DANS-implementation-guide.md](DCAT-AP-NL-DANS-implementation-guide.md)** - implementation guidelines
 
+**Considerations for specific metadata clients/consumers** 
+
+* [DCAT-AP-NL-consumer-NDE.md](DCAT-AP-NL-consumer-NDE.md)
+
+
 ### Testing & Validation
 
 * [SHACL/DANS-SSH-shacl.ttl](SHACL/DANS-SSH-shacl.ttl) - SHACL for [DANS SSH Data Station](https://ssh.datastations.nl/) DCAT-AP dataset metadata exports
