@@ -81,7 +81,10 @@ users need richer information about its content:
 
 - **Language (`what`)**: the language of the dataset content, not of the metadata.
 - **Temporal coverage (`when`)**: the period represented by the dataset.
-- **Spatial coverage (`where`)**: the location represented by the dataset.
+- **Spatial coverage (`where`)**: the location represented by the dataset. 
+
+__NOTE__ The NDE registration validation tool suggested to add this information! 
+
 
 ### Language
 

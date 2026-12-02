@@ -17,6 +17,10 @@ For DataverseNL
 
 * **[DCAT-AP-NL-DANS-implementation-guide.md](DCAT-AP-NL-DANS-implementation-guide.md)** - implementation guidelines
 
+**Considarations for specific metdata clients/consumers** 
+
+* [DCAT-AP-NL-consumer-NDE.md](DCAT-AP-NL-consumer-NDE.md)
+
 
 ### Testing & Validation
 
