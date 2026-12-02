@@ -85,3 +85,11 @@ sparql_summary_ODP_prod_datasets: download_ODP_prod_datasets
 	sparql --data "$(TMP_CAT_TTL)" --query sparql/datasets-details.rq
 	rm $(TMP_CAT_TTL)
 
+download_EU_data_theme: tmp
+	@echo "Downloading EU data theme from https://publications.europa.eu/resource/authority/data-theme to tmp/ dir..."
+	curl -H "Accept: application/rdf+xml" \
+  	"https://publications.europa.eu/resource/authority/data-theme" \
+  	-o "tmp/eu_data_theme.rdf"
+	
+eu_data_theme_query: download_EU_data_theme
+	sparql --data "tmp/eu_data_theme.rdf" --query sparql/query-data-theme.rq --results=csv

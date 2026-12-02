@@ -12,11 +12,13 @@
 
 exs:dcatDatasetShape a sh:NodeShape ;
   sh:targetClass dcat:Dataset ;
-  sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:or (
+  sh:property [ 
+    sh:path dct:title ; sh:minCount 1 ; sh:or (
       [ sh:datatype xsd:string ]
       [ sh:datatype rdf:langString ]
     ) ] ;
-  sh:property [ sh:path dct:description ; sh:minCount 1 ; sh:or (
+  sh:property [ 
+    sh:path dct:description ; sh:minCount 1 ; sh:or (
       [ sh:datatype xsd:string ]
       [ sh:datatype rdf:langString ]
     ) ] ; # AP-NL: 1..n
