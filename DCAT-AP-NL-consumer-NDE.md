@@ -222,14 +222,14 @@ nodes.loc.props.geometry.as        = node-ref
 nodes.loc.props.geometry.node      = geom
 ```
 
-
-Spatial data may be uncommon in the SSH Data Station, but it is relevant to DCCD
-and especially the Archaeology Data Station. Archaeology uses the Dutch
+The 'geospatial' metadata block is used in several Datastations, but not in SSH. There the 'dansTemporalSpatial' metadata block is used in just about twenty datasets. Spatial coordinates may be uncommon in the SSH Data Station, but it is relevant to DCCD and especially the Archaeology Data Station. Archaeology uses the 'dansTemporalSpatial' metadata block  but with the Dutch
 Rijksdriehoek coordinate system rather than the more commonly used WGS84 system.
 For Archaeology datasets, use
 `<http://www.opengis.net/def/crs/EPSG/0/28992>`.
 
-DataverseNL mapping:
+A mapping for that 'dansTemporalSpatial' metadata block is not created yet, but there is a mapping that is relevant for the DataverseNL service. 
+
+DataverseNL DCCD mapping:
 
 ```properties
 # dccd has only one optional location (0..1). 
